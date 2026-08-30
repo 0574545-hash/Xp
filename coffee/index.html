@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Бодрое утро — кофейня в Москве</title>
+<meta name="description" content="Кофейня «Бодрое утро» на ул. Ленина 42 в Москве. Свежеобжаренный кофе и домашняя выпечка каждый день с 7:00 до 22:00.">
+<meta property="og:title" content="Бодрое утро — кофейня в Москве">
+<meta property="og:description" content="Свежеобжаренный кофе и домашняя выпечка каждый день с 7:00 до 22:00. ул. Ленина 42, Москва.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%236f4e37'/><text x='50' y='70' font-size='54' text-anchor='middle'>%E2%98%95</text></svg>">
+<style>
+  :root {
+    --bg: #fffaf4;
+    --bg-alt: #f6ece0;
+    --card: #ffffff;
+    --text: #2b1c12;
+    --muted: #7a6353;
+    --brand: #6f4e37;
+    --brand-dark: #4a3221;
+    --accent: #c98a4b;
+    --brand-soft: #f0e2d2;
+    --border: #e8d9c8;
+    --radius: 18px;
+    --maxw: 1000px;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3 { line-height: 1.2; margin: 0 0 16px; }
+
+  p { margin: 0 0 16px; }
+
+  a { color: inherit; }
+
+  .wrap {
+    width: 100%;
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 28px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 16px;
+    text-decoration: none;
+    border: 1px solid transparent;
+    transition: transform .15s ease, background-color .15s ease, color .15s ease;
+  }
+
+  .btn:hover { transform: translateY(-2px); }
+
+  .btn-primary {
+    background: var(--brand);
+    color: #fff;
+  }
+
+  .btn-primary:hover { background: var(--brand-dark); }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--brand-dark);
+    border-color: var(--border);
+  }
+
+  .btn-ghost:hover { background: var(--brand-soft); }
+
+  /* ---- Шапка ---- */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(255, 250, 244, 0.88);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    height: 72px;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 19px;
+    text-decoration: none;
+    letter-spacing: -0.01em;
+  }
+
+  .logo-mark {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: var(--brand);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-size: 19px;
+  }
+
+  nav {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+  }
+
+  nav a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  nav a:hover { color: var(--brand); }
+
+  .nav-phone {
+    color: var(--brand-dark);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  /* ---- Первый экран ---- */
+  .hero {
+    background:
+      radial-gradient(1000px 420px at 78% -8%, #f7e3cd 0%, rgba(247, 227, 205, 0) 60%),
+      linear-gradient(180deg, var(--bg) 0%, var(--bg-alt) 100%);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hero-inner {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 48px;
+    align-items: center;
+    padding-top: 84px;
+    padding-bottom: 96px;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--brand-soft);
+    color: var(--brand-dark);
+    border-radius: 999px;
+    padding: 7px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 22px;
+  }
+
+  .hero h1 {
+    font-size: clamp(38px, 6vw, 60px);
+    letter-spacing: -0.025em;
+    margin-bottom: 20px;
+  }
+
+  .hero p.lead {
+    font-size: 19px;
+    color: var(--muted);
+    max-width: 46ch;
+    margin-bottom: 32px;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .cup {
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    background: linear-gradient(160deg, var(--brand) 0%, var(--brand-dark) 100%);
+    display: grid;
+    place-items: center;
+    font-size: clamp(96px, 18vw, 168px);
+    box-shadow: 0 32px 60px -28px rgba(74, 50, 33, 0.65);
+  }
+
+  /* ---- Секции ---- */
+  section { padding: 84px 0; }
+
+  .section-alt { background: var(--bg-alt); }
+
+  .section-head {
+    text-align: center;
+    max-width: 60ch;
+    margin: 0 auto 48px;
+  }
+
+  .section-head h2 {
+    font-size: clamp(28px, 4vw, 38px);
+    letter-spacing: -0.02em;
+  }
+
+  .section-head p {
+    color: var(--muted);
+    font-size: 17px;
+    margin: 0;
+  }
+
+  /* ---- Преимущества ---- */
+  .features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .feature {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+  }
+
+  .feature-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: var(--brand-soft);
+    display: grid;
+    place-items: center;
+    font-size: 24px;
+    margin-bottom: 16px;
+  }
+
+  .feature h3 { font-size: 19px; }
+
+  .feature p {
+    color: var(--muted);
+    margin: 0;
+    font-size: 15px;
+  }
+
+  /* ---- Меню ---- */
+  .menu-group + .menu-group { margin-top: 44px; }
+
+  .menu-group h3 {
+    font-size: 15px;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--accent);
+    margin-bottom: 20px;
+  }
+
+  .menu-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px 40px;
+  }
+
+  .menu-item {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px dashed var(--border);
+  }
+
+  .menu-item .name {
+    font-weight: 600;
+    font-size: 17px;
+    white-space: nowrap;
+  }
+
+  .menu-item .vol {
+    font-size: 14px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .menu-item .dots {
+    flex: 1;
+    border-bottom: 1px dotted var(--border);
+    transform: translateY(-4px);
+  }
+
+  .menu-item .price {
+    font-weight: 700;
+    color: var(--brand-dark);
+    white-space: nowrap;
+  }
+
+  /* ---- Контакты ---- */
+  .contacts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-bottom: 40px;
+  }
+
+  .contact-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    text-align: center;
+  }
+
+  .contact-card .label {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .contact-card .value {
+    font-size: 18px;
+    font-weight: 600;
+    text-decoration: none;
+    display: block;
+  }
+
+  .contact-card a.value:hover { color: var(--brand); }
+
+  .contact-card .note {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 6px 0 0;
+  }
+
+  /* ---- Призыв к действию ---- */
+  .cta {
+    background: linear-gradient(140deg, var(--brand) 0%, var(--brand-dark) 100%);
+    color: #fff;
+    border-radius: 24px;
+    padding: 56px 40px;
+    text-align: center;
+  }
+
+  .cta h2 {
+    font-size: clamp(26px, 4vw, 34px);
+    letter-spacing: -0.02em;
+  }
+
+  .cta p {
+    color: rgba(255, 255, 255, 0.8);
+    max-width: 48ch;
+    margin: 0 auto 28px;
+    font-size: 17px;
+  }
+
+  .cta .btn-primary {
+    background: #fff;
+    color: var(--brand-dark);
+  }
+
+  .cta .btn-primary:hover { background: var(--brand-soft); }
+
+  /* ---- Подвал ---- */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 36px 0;
+    background: var(--bg-alt);
+  }
+
+  .foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  .foot a { text-decoration: none; font-weight: 600; color: var(--brand-dark); }
+
+  @media (max-width: 860px) {
+    .hero-inner { grid-template-columns: 1fr; padding-top: 60px; padding-bottom: 68px; gap: 36px; }
+    .cup { width: min(280px, 68vw); justify-self: center; }
+    .features, .contacts { grid-template-columns: 1fr; }
+    .menu-list { grid-template-columns: 1fr; gap: 0; }
+    nav a:not(.nav-phone) { display: none; }
+    section { padding: 60px 0; }
+    .cta { padding: 40px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top">
+      <span class="logo-mark">☕</span>
+      Бодрое утро
+    </a>
+    <nav>
+      <a href="#menu">Меню</a>
+      <a href="#about">О нас</a>
+      <a href="#contacts">Контакты</a>
+      <a class="nav-phone" href="tel:+79991234567">+7 (999) 123-45-67</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <div class="hero">
+    <div class="wrap hero-inner">
+      <div>
+        <span class="badge">Открыто с 7:00 до 22:00 · ежедневно</span>
+        <h1>Кофейня «Бодрое утро»</h1>
+        <p class="lead">
+          Свежеобжаренный кофе, домашняя выпечка и уютный зал в двух шагах от дома.
+          Заходите за стаканчиком по дороге на работу или оставайтесь на целый вечер.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#menu">Посмотреть меню</a>
+          <a class="btn btn-ghost" href="tel:+79991234567">Позвонить нам</a>
+        </div>
+      </div>
+      <div class="cup" aria-hidden="true">☕</div>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Почему к нам возвращаются</h2>
+        <p>Маленькая кофейня, где помнят ваш заказ и варят кофе так, как любите именно вы.</p>
+      </div>
+      <div class="features">
+        <div class="feature">
+          <div class="feature-icon">🫘</div>
+          <h3>Своя обжарка</h3>
+          <p>Зерно обжариваем небольшими партиями каждую неделю — в чашке всегда свежий вкус, без горечи.</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">🥐</div>
+          <h3>Выпечка с утра</h3>
+          <p>Круассаны и чизкейки готовим сами и выставляем на витрину к открытию, к семи утра.</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">🛋️</div>
+          <h3>Уютный зал</h3>
+          <p>Мягкий свет, тёплые оттенки дерева, розетки у каждого столика и быстрый Wi-Fi.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu" class="section-alt">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Меню</h2>
+        <p>Классика на каждый день. Готовим на альтернативном молоке без доплаты.</p>
+      </div>
+
+      <div class="menu-group">
+        <h3>Кофе</h3>
+        <div class="menu-list">
+          <div class="menu-item">
+            <span class="name">Капучино</span>
+            <span class="vol">350 мл</span>
+            <span class="dots"></span>
+            <span class="price">250 ₽</span>
+          </div>
+          <div class="menu-item">
+            <span class="name">Латте</span>
+            <span class="vol">350 мл</span>
+            <span class="dots"></span>
+            <span class="price">280 ₽</span>
+          </div>
+          <div class="menu-item">
+            <span class="name">Раф</span>
+            <span class="vol">350 мл</span>
+            <span class="dots"></span>
+            <span class="price">320 ₽</span>
+          </div>
+          <div class="menu-item">
+            <span class="name">Эспрессо</span>
+            <span class="vol">350 мл</span>
+            <span class="dots"></span>
+            <span class="price">180 ₽</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-group">
+        <h3>Десерты</h3>
+        <div class="menu-list">
+          <div class="menu-item">
+            <span class="name">Чизкейк</span>
+            <span class="dots"></span>
+            <span class="price">350 ₽</span>
+          </div>
+          <div class="menu-item">
+            <span class="name">Круассан</span>
+            <span class="dots"></span>
+            <span class="price">220 ₽</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacts">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Как нас найти</h2>
+        <p>Мы в центре, на первом этаже. Ищите вывеску с чашкой — не промахнётесь.</p>
+      </div>
+
+      <div class="contacts">
+        <div class="contact-card">
+          <div class="label">Адрес</div>
+          <a class="value" href="https://yandex.ru/maps/?text=Москва,%20улица%20Ленина,%2042" target="_blank" rel="noopener">ул. Ленина 42</a>
+          <p class="note">Москва</p>
+        </div>
+        <div class="contact-card">
+          <div class="label">Телефон</div>
+          <a class="value" href="tel:+79991234567">+7 (999) 123-45-67</a>
+          <p class="note">Звоните, если хотите забронировать столик</p>
+        </div>
+        <div class="contact-card">
+          <div class="label">Режим работы</div>
+          <div class="value">7:00 — 22:00</div>
+          <p class="note">Ежедневно, без выходных</p>
+        </div>
+      </div>
+
+      <div class="cta">
+        <h2>Начните утро с хорошего кофе</h2>
+        <p>Заглядывайте с семи утра — свежая выпечка и первая обжарка дня уже ждут вас.</p>
+        <a class="btn btn-primary" href="tel:+79991234567">+7 (999) 123-45-67</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© <span id="year">2026</span> Кофейня «Бодрое утро» · ул. Ленина 42, Москва</span>
+    <a href="tel:+79991234567">+7 (999) 123-45-67</a>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
