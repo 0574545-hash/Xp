@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XP — обучение искусственному интеллекту</title>
+<meta name="description" content="XP — обучение искусственному интеллекту: курсы, практика и внедрение ИИ для специалистов и компаний.">
+<meta property="og:title" content="XP — обучение искусственному интеллекту">
+<meta property="og:description" content="Курсы, практика и внедрение ИИ для специалистов и компаний.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%234f46e5'/><text x='50' y='68' font-size='52' font-family='sans-serif' font-weight='700' fill='white' text-anchor='middle'>XP</text></svg>">
+<style>
+  :root {
+    --bg: #ffffff;
+    --bg-alt: #f5f6fa;
+    --text: #14161c;
+    --muted: #5b6070;
+    --brand: #4f46e5;
+    --brand-soft: #eef0ff;
+    --border: #e3e5ee;
+    --radius: 16px;
+    --maxw: 960px;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ---- Шапка ---- */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(255, 255, 255, 0.86);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    height: 68px;
+  }
+
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    color: var(--text);
+  }
+
+  .logo .mark {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--brand);
+    color: #fff;
+    font-size: 15px;
+  }
+
+  nav {
+    display: flex;
+    gap: 22px;
+  }
+
+  nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 15px;
+  }
+
+  nav a:hover { color: var(--brand); }
+
+  /* ---- Первый экран ---- */
+  .hero {
+    padding: 84px 0 72px;
+    background: linear-gradient(180deg, var(--brand-soft), var(--bg));
+  }
+
+  .hero h1 {
+    margin: 0 0 18px;
+    font-size: clamp(32px, 6vw, 52px);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+  }
+
+  .hero p {
+    margin: 0 0 32px;
+    max-width: 620px;
+    font-size: clamp(17px, 2.2vw, 20px);
+    color: var(--muted);
+  }
+
+  .tag {
+    display: inline-block;
+    margin-bottom: 20px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: #fff;
+    border: 1px solid var(--border);
+    font-size: 14px;
+    color: var(--brand);
+    font-weight: 600;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 13px 26px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid transparent;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .btn:hover { transform: translateY(-1px); }
+
+  .btn-primary {
+    background: var(--brand);
+    color: #fff;
+    box-shadow: 0 6px 18px rgba(79, 70, 229, 0.28);
+  }
+
+  .btn-ghost {
+    background: #fff;
+    color: var(--text);
+    border-color: var(--border);
+  }
+
+  /* ---- Секции ---- */
+  section { padding: 72px 0; }
+
+  section h2 {
+    margin: 0 0 12px;
+    font-size: clamp(26px, 4vw, 34px);
+    letter-spacing: -0.01em;
+  }
+
+  .lead {
+    margin: 0 0 40px;
+    max-width: 620px;
+    color: var(--muted);
+    font-size: 17px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+  }
+
+  .card {
+    padding: 26px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg);
+  }
+
+  .card .icon {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    margin-bottom: 16px;
+    border-radius: 12px;
+    background: var(--brand-soft);
+    font-size: 20px;
+  }
+
+  .card h3 {
+    margin: 0 0 8px;
+    font-size: 18px;
+  }
+
+  .card p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 15px;
+  }
+
+  #about { background: var(--bg-alt); }
+
+  /* ---- Контакты ---- */
+  .contacts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+  }
+
+  .contact {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 22px 24px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+
+  .contact:hover {
+    border-color: var(--brand);
+    background: var(--brand-soft);
+  }
+
+  .contact .icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--brand);
+    color: #fff;
+    font-size: 20px;
+  }
+
+  .contact .label {
+    display: block;
+    font-size: 13px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .contact .value {
+    font-size: 18px;
+    font-weight: 600;
+    word-break: break-word;
+  }
+
+  /* ---- Подвал ---- */
+  footer {
+    padding: 32px 0;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 15px;
+  }
+
+  .foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  @media (max-width: 640px) {
+    nav { display: none; }
+    .hero { padding: 60px 0 52px; }
+    section { padding: 56px 0; }
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1117;
+      --bg-alt: #151822;
+      --text: #eef0f6;
+      --muted: #9aa1b4;
+      --brand: #7c74f5;
+      --brand-soft: #1c1f33;
+      --border: #262a38;
+    }
+    header { background: rgba(15, 17, 23, 0.86); }
+    .tag, .btn-ghost { background: var(--bg-alt); }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top"><span class="mark">XP</span> XP</a>
+    <nav>
+      <a href="#about">О компании</a>
+      <a href="#services">Направления</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <div class="hero">
+    <div class="wrap">
+      <span class="tag">Обучение искусственному интеллекту</span>
+      <h1>XP — учим работать<br>с искусственным интеллектом</h1>
+      <p>Помогаем специалистам и компаниям освоить ИИ на практике: от базовых принципов до внедрения в реальные рабочие задачи.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="tel:+79266803000">Позвонить нам</a>
+        <a class="btn btn-ghost" href="#contacts">Написать письмо</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="wrap">
+      <h2>О компании</h2>
+      <p class="lead">XP занимается обучением искусственному интеллекту. Мы объясняем сложные технологии понятным языком и доводим знания до применения в работе.</p>
+      <div class="grid">
+        <div class="card">
+          <div class="icon">🎯</div>
+          <h3>Практика, а не теория</h3>
+          <p>Каждое занятие строится вокруг задач, с которыми вы сталкиваетесь ежедневно.</p>
+        </div>
+        <div class="card">
+          <div class="icon">👥</div>
+          <h3>Для людей и компаний</h3>
+          <p>Индивидуальные занятия и корпоративные программы под задачи команды.</p>
+        </div>
+        <div class="card">
+          <div class="icon">🚀</div>
+          <h3>Результат в работе</h3>
+          <p>После обучения вы применяете ИИ сами — без постоянной поддержки со стороны.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <h2>Направления обучения</h2>
+      <p class="lead">Программы подбираем под уровень подготовки и цели — от первого знакомства с нейросетями до выстраивания процессов на их основе.</p>
+      <div class="grid">
+        <div class="card">
+          <div class="icon">🧠</div>
+          <h3>Основы ИИ</h3>
+          <p>Как устроены нейросети, что они умеют и где проходят границы их возможностей.</p>
+        </div>
+        <div class="card">
+          <div class="icon">💬</div>
+          <h3>Работа с нейросетями</h3>
+          <p>Формулировка запросов, проверка результатов и приёмы, которые экономят часы работы.</p>
+        </div>
+        <div class="card">
+          <div class="icon">🏢</div>
+          <h3>ИИ для бизнеса</h3>
+          <p>Разбираем процессы компании и показываем, где ИИ действительно даёт эффект.</p>
+        </div>
+        <div class="card">
+          <div class="icon">🛠️</div>
+          <h3>Сопровождение</h3>
+          <p>Помогаем внедрить изученное и отвечаем на вопросы после окончания курса.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacts">
+    <div class="wrap">
+      <h2>Контакты</h2>
+      <p class="lead">Расскажите о своей задаче — подберём формат обучения и ответим на вопросы.</p>
+      <div class="contacts">
+        <a class="contact" href="tel:+79266803000">
+          <span class="icon">📞</span>
+          <span>
+            <span class="label">Телефон</span>
+            <span class="value">+7 926 680-30-00</span>
+          </span>
+        </a>
+        <a class="contact" href="mailto:wh15@mail.ru">
+          <span class="icon">✉️</span>
+          <span>
+            <span class="label">Email</span>
+            <span class="value">wh15@mail.ru</span>
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© <span id="year">2026</span> XP — обучение искусственному интеллекту</span>
+    <span><a href="tel:+79266803000" style="color:inherit">+7 926 680-30-00</a> · <a href="mailto:wh15@mail.ru" style="color:inherit">wh15@mail.ru</a></span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
