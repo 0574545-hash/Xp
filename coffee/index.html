@@ -155,7 +155,8 @@
     grid-template-columns: 1.15fr 0.85fr;
     gap: 48px;
     align-items: center;
-    padding: 84px 0 96px;
+    padding-top: 84px;
+    padding-bottom: 96px;
   }
 
   .badge {
@@ -385,8 +386,8 @@
   .foot a { text-decoration: none; font-weight: 600; color: var(--brand-dark); }
 
   @media (max-width: 860px) {
-    .hero-inner { grid-template-columns: 1fr; padding: 60px 0 68px; gap: 36px; }
-    .cup { max-width: 300px; margin: 0 auto; }
+    .hero-inner { grid-template-columns: 1fr; padding-top: 60px; padding-bottom: 68px; gap: 36px; }
+    .cup { width: min(280px, 68vw); justify-self: center; }
     .features, .contacts { grid-template-columns: 1fr; }
     .menu-list { grid-template-columns: 1fr; gap: 0; }
     nav a:not(.nav-phone) { display: none; }
